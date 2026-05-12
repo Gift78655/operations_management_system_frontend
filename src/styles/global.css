@@ -1,0 +1,460 @@
+/* =========================================================
+   GLOBAL DESIGN TOKENS + BASE RESET
+   Felicity Solar After-Sales Operations System
+========================================================= */
+
+:root {
+  --bg: #f4f7f6;
+  --surface: #ffffff;
+  --surface-soft: #f8faf9;
+  --surface-muted: #eef5f1;
+  --text: #17211d;
+  --heading: #102019;
+  --muted: #64746d;
+  --muted-2: #7b8b84;
+  --border: #dfe8e4;
+  --border-strong: #cbd9d3;
+
+  --primary: #128246;
+  --primary-dark: #0b6334;
+  --primary-soft: #e8f6ef;
+
+  --warning-soft: #fff6df;
+  --warning-text: #866118;
+  --danger-soft: #fdecec;
+  --danger-text: #9f2d2d;
+
+  --success-soft: #e8f6ef;
+  --success-text: #0b6334;
+
+  --shadow: 0 18px 44px rgba(18, 32, 27, 0.08);
+  --shadow-soft: 0 10px 28px rgba(18, 32, 27, 0.06);
+
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --page-max: 1480px;
+  --mobile-page-padding: 0.85rem;
+  --desktop-page-padding: clamp(1rem, 2.5vw, 1.7rem);
+
+  --tap-size: 44px;
+  --field-height: 44px;
+}
+
+/* =========================================================
+   RESET / BASE
+========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--bg);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(18, 130, 70, 0.08), transparent 32rem),
+    linear-gradient(180deg, #f7faf8 0%, var(--bg) 48%, #eef4f1 100%);
+  color: var(--text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+}
+
+button:disabled,
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+strong,
+small,
+label,
+td,
+th {
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin-top: 0;
+}
+
+/* Prevent long tables/forms/charts from breaking mobile layout */
+table,
+pre,
+code {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* Better keyboard accessibility */
+:focus-visible {
+  outline: 3px solid rgba(18, 130, 70, 0.22);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+  border-radius: 999px;
+  font-weight: 850;
+}
+
+.app-btn-primary,
+.app-btn-secondary {
+  min-height: var(--tap-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: 0.72rem 1.15rem;
+  font-weight: 850;
+  line-height: 1.1;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.app-btn-primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 12px 26px rgba(18, 130, 70, 0.18);
+}
+
+.app-btn-primary:hover,
+.app-btn-primary:focus {
+  border-color: var(--primary-dark);
+  background: var(--primary-dark);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.app-btn-secondary {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.app-btn-secondary:hover,
+.app-btn-secondary:focus {
+  border-color: rgba(18, 130, 70, 0.35);
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* =========================================================
+   FORMS / INPUT BASE
+========================================================= */
+
+.form-control,
+.form-select,
+input,
+select,
+textarea {
+  border-radius: var(--radius-md);
+}
+
+.form-control,
+.form-select {
+  min-height: var(--field-height);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(18, 130, 70, 0.45);
+  box-shadow: 0 0 0 0.22rem rgba(18, 130, 70, 0.12);
+}
+
+/* =========================================================
+   SECTION UTILITIES
+========================================================= */
+
+.section-kicker {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.76rem;
+  font-weight: 950;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding: 0.5rem 0.78rem;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  max-width: 840px;
+  margin-bottom: 1.4rem;
+}
+
+.section-heading h3 {
+  margin: 0.85rem 0 0.45rem;
+  color: var(--heading);
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  font-weight: 950;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.content-section {
+  margin-top: 1.3rem;
+}
+
+/* =========================================================
+   ALERTS / TABLES
+========================================================= */
+
+.alert {
+  border-radius: 18px;
+}
+
+.table {
+  color: var(--text);
+}
+
+.table > :not(caption) > * > * {
+  background: transparent;
+}
+
+.table-responsive {
+  border-radius: var(--radius-lg);
+}
+
+/* Makes wide tables usable on small screens */
+.table-wrap,
+.table-responsive,
+.detail-table-wrap,
+.dashboard-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* =========================================================
+   SCROLLBARS
+========================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf3f0;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #edf3f0;
+  border-radius: 999px;
+  background: #b8cbc2;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8dad9e;
+}
+
+/* =========================================================
+   RESPONSIVE GLOBAL POLISH
+========================================================= */
+
+@media (max-width: 980px) {
+  :root {
+    --shadow: 0 14px 34px rgba(18, 32, 27, 0.07);
+    --radius-xl: 22px;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at top left, rgba(18, 130, 70, 0.07), transparent 24rem),
+      linear-gradient(180deg, #f7faf8 0%, var(--bg) 55%, #eef4f1 100%);
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --radius-xl: 20px;
+    --radius-lg: 16px;
+    --field-height: 46px;
+  }
+
+  body {
+    font-size: 15.5px;
+  }
+
+  .section-heading {
+    margin-bottom: 1rem;
+  }
+
+  .section-heading h3 {
+    font-size: clamp(1.25rem, 7vw, 1.7rem);
+  }
+
+  .section-kicker {
+    max-width: 100%;
+    font-size: 0.68rem;
+    line-height: 1.15;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  .app-btn-primary,
+  .app-btn-secondary {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .btn {
+    min-height: 42px;
+  }
+
+  .alert {
+    border-radius: 16px;
+    font-size: 0.92rem;
+  }
+
+  .table {
+    font-size: 0.86rem;
+  }
+
+  .table th,
+  .table td {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 430px) {
+  :root {
+    --radius-xl: 18px;
+    --radius-lg: 15px;
+    --radius-md: 12px;
+  }
+
+  body {
+    font-size: 14.5px;
+  }
+
+  .section-kicker {
+    padding: 0.45rem 0.65rem;
+  }
+
+  .app-btn-primary,
+  .app-btn-secondary {
+    padding-inline: 0.9rem;
+  }
+}
+
+/* Reduce motion for users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
