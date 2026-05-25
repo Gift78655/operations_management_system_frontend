@@ -342,7 +342,7 @@ export default function CaseDetails() {
           <div className="detail-card-header">
             <div>
               <h3>Device</h3>
-              <p>Felicity device identity and warranty information.</p>
+              <p>Device identity and warranty information.</p>
             </div>
           </div>
 
@@ -354,7 +354,7 @@ export default function CaseDetails() {
 
             <div>
               <span>Brand</span>
-              <strong>{fallback(caseRecord.brand_name, "Felicity Solar")}</strong>
+              <strong>{fallback(caseRecord.brand_name, "Brand not recorded")}</strong>
             </div>
 
             <div>

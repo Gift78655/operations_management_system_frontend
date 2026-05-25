@@ -8,6 +8,10 @@ import {
   createIntakeCase
 } from "../services/intakeService";
 
+const DISPLAY_COMPANY_NAME = "Lumina Solar Works";
+const DISPLAY_COMPANY_AFTER_SALES = "Lumina Solar Works After-Sales";
+const DISPLAY_PRODUCT_SCOPE = "Approved solar devices";
+
 const initialForm = {
   customer: {
     customer_id: "",
@@ -225,10 +229,6 @@ export default function IntakeNewCase() {
 
     loadData();
   }, []);
-
-  const felicityBrandName =
-    lookups.brands.find((brand) => brand.brand_name === "Felicity Solar")
-      ?.brand_name || "Felicity Solar";
 
   const technicianUsers = useMemo(() => {
     return lookups.users.filter((user) => user.role_name === "Technician");
@@ -490,7 +490,7 @@ export default function IntakeNewCase() {
     }
 
     const referenceText = [
-      `Felicity Solar After-Sales`,
+      DISPLAY_COMPANY_AFTER_SALES,
       `Case reference: ${successResult.case_number}`,
       `Customer: ${successResult?.customer?.full_name || form.customer.full_name}`,
       successResult?.customer?.customer_code
@@ -545,7 +545,7 @@ export default function IntakeNewCase() {
         .filter(Boolean)
         .join(" - ") || "Not specified";
     const receivedBy =
-      selectedReceivedByUser?.full_name || "Felicity Solar intake staff";
+      selectedReceivedByUser?.full_name || `${DISPLAY_COMPANY_NAME} intake staff`;
     const receivedMethod = form.repairCase.received_method || "Walk-in";
     const locationName = selectedLocation?.location_name || "Intake Area";
     const faultDescription =
@@ -575,7 +575,7 @@ export default function IntakeNewCase() {
       <html>
         <head>
           <meta charset="utf-8" />
-          <title>Felicity Solar Intake Slip - ${caseNumber}</title>
+          <title>${DISPLAY_COMPANY_NAME} Intake Slip - ${caseNumber}</title>
           <style>
             * { box-sizing: border-box; }
             body {
@@ -717,7 +717,7 @@ export default function IntakeNewCase() {
           <section class="slip">
             <div class="header">
               <div class="brand">
-                <h1>Felicity Solar After-Sales</h1>
+                <h1>${DISPLAY_COMPANY_AFTER_SALES}</h1>
                 <p>Device Intake Confirmation / Customer Reference Slip</p>
                 <p>Date received: ${formatDateForSlip(new Date())}</p>
               </div>
@@ -729,7 +729,7 @@ export default function IntakeNewCase() {
 
             <div class="notice">
               This slip confirms that the device below has been received by
-              Felicity Solar After-Sales. The reference number must be used for
+              ${DISPLAY_COMPANY_AFTER_SALES}. The reference number must be used for
               enquiries, follow-ups, repair tracking, and final collection.
             </div>
 
@@ -780,14 +780,14 @@ export default function IntakeNewCase() {
 
             <div class="signatures">
               <div class="signature-line">Customer / Courier Representative</div>
-              <div class="signature-line">Felicity Solar Intake Staff</div>
+              <div class="signature-line">${DISPLAY_COMPANY_NAME} Intake Staff</div>
             </div>
 
             <div class="footer">
               This document is an intake acknowledgement only. Repair outcome,
               warranty approval, parts replacement, and final release are subject
-              to inspection, diagnosis, QC approval, and Felicity Solar
-              after-sales procedures.
+              to inspection, diagnosis, QC approval, and company after-sales
+              procedures.
             </div>
           </section>
         </body>
@@ -899,8 +899,8 @@ export default function IntakeNewCase() {
         </div>
 
         <div className="form-header-badge">
-          <span>Brand Scope</span>
-          <strong>{felicityBrandName} only</strong>
+          <span>System Scope</span>
+          <strong>{DISPLAY_PRODUCT_SCOPE}</strong>
         </div>
       </div>
 
@@ -909,9 +909,8 @@ export default function IntakeNewCase() {
           <span className="section-kicker">Customer Reference Flow</span>
           <h3>Search customer, capture device, generate reference</h3>
           <p>
-            The customer receives a reference number like{" "}
-            <strong>FS-20260509-0001</strong>. They must use it whenever they
-            contact the workshop or collect the device.
+            The customer receives a generated case reference after intake. They
+            must use it whenever they contact the workshop or collect the device.
           </p>
         </div>
 
@@ -1342,7 +1341,7 @@ export default function IntakeNewCase() {
               <div>
                 <h3>Device Information</h3>
                 <p>
-                  Only Felicity Solar devices are accepted. Check the serial
+                  Only approved solar devices are accepted. Check the serial
                   number before creating a new case.
                 </p>
               </div>
@@ -1430,8 +1429,8 @@ export default function IntakeNewCase() {
             )}
 
             <div className="locked-brand-box">
-              <span>Accepted brand</span>
-              <strong>{felicityBrandName}</strong>
+              <span>Accepted scope</span>
+              <strong>{DISPLAY_PRODUCT_SCOPE}</strong>
             </div>
 
             <div className="form-grid">
@@ -1459,7 +1458,7 @@ export default function IntakeNewCase() {
               </div>
 
               <div className="form-field">
-                <label>Felicity Model</label>
+                <label>Device Model</label>
                 <select
                   className="form-select"
                   value={form.device.model_id}
@@ -1480,7 +1479,7 @@ export default function IntakeNewCase() {
 
                 {filteredModels.length === 0 && form.device.product_type_id && (
                   <small className="field-help">
-                    No active Felicity models found for{" "}
+                    No active approved models found for{" "}
                     {selectedProductType?.product_type_name || "this type"}. Add
                     one in <Link to="/setup">Setup</Link>.
                   </small>
@@ -1535,7 +1534,7 @@ export default function IntakeNewCase() {
                 <div className="intake-device-summary">
                   <strong>Current selection:</strong>
                   <span>
-                    {felicityBrandName}
+                    {DISPLAY_PRODUCT_SCOPE}
                     {selectedProductType
                       ? ` • ${selectedProductType.product_type_name}`
                       : ""}

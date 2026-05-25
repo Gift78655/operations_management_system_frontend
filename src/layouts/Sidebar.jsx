@@ -117,16 +117,16 @@ export default function Sidebar({ isOpen, onClose }) {
       </div>
 
       <div className="sidebar-header">
-        <div className="brand-logo-frame">
-          <img
-            src="/felicity_solar.png"
-            alt="Felicity Solar"
-            className="brand-logo-img"
-          />
+        <div
+          className="brand-logo-frame brand-logo-text-frame"
+          aria-label="Lumina Solar Works"
+          role="img"
+        >
+          <span className="brand-logo-monogram">LS</span>
         </div>
 
         <div className="brand-copy">
-          <p className="brand-title">Felicity Solar</p>
+          <p className="brand-title">Lumina Solar Works</p>
           <p className="brand-subtitle">After-Sales Operations</p>
         </div>
       </div>

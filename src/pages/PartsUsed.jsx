@@ -990,7 +990,7 @@ export default function PartsUsed() {
                       }
                       helper={
                         selectedPart.compatible_model_name ||
-                        "Any Felicity model"
+                        "Any approved model"
                       }
                     />
                   </div>
@@ -1468,7 +1468,7 @@ export default function PartsUsed() {
                         updateCatalogForm("compatible_model_id", event.target.value)
                       }
                     >
-                      <option value="">Any Felicity model</option>
+                      <option value="">Any approved model</option>
                       {compatibleModelsForCatalog.map((model) => (
                         <option key={model.model_id} value={model.model_id}>
                           {model.model_name}
@@ -1544,7 +1544,7 @@ export default function PartsUsed() {
                                 "Any product type"}
                             </div>
                             <div className="muted-small">
-                              {part.compatible_model_name || "Any Felicity model"}
+                              {part.compatible_model_name || "Any approved model"}
                             </div>
                           </td>
 

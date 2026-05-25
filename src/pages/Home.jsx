@@ -4,14 +4,14 @@ const workflowSteps = [
   {
     number: "01",
     title: "Setup",
-    text: "Maintain staff, Felicity models, warranty options, product types, and physical locations used across the system.",
+    text: "Maintain staff, approved solar device models, warranty options, product types, and physical locations used across the system.",
     path: "/setup",
     action: "Manage setup"
   },
   {
     number: "02",
     title: "Intake",
-    text: "Receive a Felicity inverter or battery, capture customer details, device details, serial number, fault, warranty, and storage location.",
+    text: "Receive a solar inverter or battery, capture customer details, device details, serial number, fault, warranty, and storage location.",
     path: "/intake",
     action: "Create intake"
   },
@@ -84,13 +84,13 @@ export default function Home() {
         <div className="hero-copy">
           <span className="section-kicker">Operations Recording System</span>
 
-          <h2>Track every Felicity device from intake to release.</h2>
+          <h2>Track every solar device from intake to release.</h2>
 
           <p>
             This internal system helps the after-sales workshop record what
-            happens to each Felicity inverter or battery: intake, repair work,
-            parts used, QC checks, customer updates, storage movement, and final
-            collection or dispatch.
+            happens to each Lumina Solar Works inverter or battery: intake,
+            repair work, parts used, QC checks, customer updates, storage
+            movement, and final collection or dispatch.
           </p>
 
           <div className="hero-actions">
@@ -114,9 +114,9 @@ export default function Home() {
           <h3>Core workflow is active</h3>
 
           <p>
-            The app now supports the main workshop recording flow for Felicity
-            devices, from intake through repair, parts, QC, customer updates,
-            and release.
+            The app now supports the main workshop recording flow for Lumina
+            Solar Works devices, from intake through repair, parts, QC, customer
+            updates, and release.
           </p>
 
           <div className="stage-list">

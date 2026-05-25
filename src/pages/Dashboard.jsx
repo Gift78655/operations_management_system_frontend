@@ -2,10 +2,21 @@ import React, { useEffect, useMemo, useState } from "react";
 import Plot from "react-plotly.js";
 import "./Dashboard.css";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_URL ||
-  import.meta.env.VITE_BACKEND_URL ||
-  "http://localhost:5000";
+function normalizeApiBaseUrl(value) {
+  const fallback = "http://localhost:5000/api";
+  const rawValue = value || fallback;
+  const cleanedValue = String(rawValue).trim().replace(/\/$/, "");
+
+  if (!cleanedValue) return fallback;
+
+  return cleanedValue.endsWith("/api") ? cleanedValue : `${cleanedValue}/api`;
+}
+
+const API_BASE_URL = normalizeApiBaseUrl(
+  import.meta.env.VITE_API_BASE_URL ||
+    import.meta.env.VITE_API_URL ||
+    import.meta.env.VITE_BACKEND_URL
+);
 
 const tabs = [
   { id: "command", label: "Command Centre" },
@@ -117,6 +128,7 @@ function buildQueryString(filters) {
   const params = new URLSearchParams();
 
   if (filters.period) params.set("period", filters.period);
+
   if (filters.siteVisitOutcome) {
     params.set("siteVisitOutcome", filters.siteVisitOutcome);
   }
@@ -381,7 +393,7 @@ export default function Dashboard() {
 
       const query = buildQueryString(filters);
       const response = await fetch(
-        `${API_BASE_URL}/api/dashboard/overview${query ? `?${query}` : ""}`
+        `${API_BASE_URL}/dashboard/overview${query ? `?${query}` : ""}`
       );
 
       if (!response.ok) {
@@ -495,7 +507,7 @@ export default function Dashboard() {
           <h2>Dashboard could not load</h2>
           <p>{loadError}</p>
           <span>
-            Check that the backend is running and that
+            Check that the backend is reachable and that
             /api/dashboard/overview is registered.
           </span>
         </div>
@@ -507,7 +519,7 @@ export default function Dashboard() {
     <main className="dashboard-page">
       <section className="dashboard-hero">
         <div>
-          <p className="dashboard-eyebrow">Felicity Solar After-Sales</p>
+          <p className="dashboard-eyebrow">Lumina Solar Works After-Sales</p>
           <h1>Operations Command Centre</h1>
           <p>
             Management dashboard for workshop repairs, site visits, parts usage,

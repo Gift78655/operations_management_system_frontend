@@ -16,6 +16,9 @@ import {
   updateWarrantyStatus
 } from "../services/setupService";
 
+const DISPLAY_MODEL_SCOPE = "Approved solar device models";
+const DISPLAY_DEVICE_SCOPE = "Approved solar devices";
+
 const initialStaffForm = {
   full_name: "",
   email: "",
@@ -293,10 +296,10 @@ export default function SetupMasterData() {
 
       if (editing.modelId) {
         await updateDeviceModel(editing.modelId, modelForm);
-        showSuccess("Felicity model updated successfully.");
+        showSuccess("Device model updated successfully.");
       } else {
         await createDeviceModel(modelForm);
-        showSuccess("Felicity model added successfully.");
+        showSuccess("Device model added successfully.");
       }
 
       setModelForm(initialModelForm);
@@ -524,14 +527,14 @@ export default function SetupMasterData() {
           <h2>System Setup</h2>
           <p>
             Maintain the options used by intake and workshop workflows. Device
-            models are locked to Felicity Solar only because this workshop does
-            not repair other brands.
+            models are controlled here so the workshop can keep model selections
+            clean, consistent, and easy to manage.
           </p>
         </div>
 
         <div className="form-header-badge">
           <span>Model Scope</span>
-          <strong>{data.felicityBrand?.brand_name || "Felicity Solar"}</strong>
+          <strong>{DISPLAY_DEVICE_SCOPE}</strong>
         </div>
       </div>
 
@@ -563,7 +566,7 @@ export default function SetupMasterData() {
         </article>
 
         <article className="setup-summary-card">
-          <span>Felicity Models</span>
+          <span>Device Models</span>
           <strong>{summary.activeModels}</strong>
           <small>Visible in intake model dropdowns</small>
         </article>
@@ -589,7 +592,7 @@ export default function SetupMasterData() {
           className={activeSection === "models" ? "active" : ""}
           onClick={() => setActiveSection("models")}
         >
-          Felicity Models
+          Device Models
         </button>
 
         <button
@@ -811,19 +814,19 @@ export default function SetupMasterData() {
             <div className="form-card-header">
               <div>
                 <h3>
-                  {editing.modelId ? "Edit Felicity Model" : "Add Felicity Model"}
+                  {editing.modelId ? "Edit Device Model" : "Add Device Model"}
                 </h3>
                 <p>
-                  Only Felicity Solar models are maintained here. No other brand
-                  models will be added.
+                  Maintain the approved device models available during intake
+                  and repair workflows.
                 </p>
               </div>
               <span className="form-step">02</span>
             </div>
 
             <div className="locked-brand-box">
-              <span>Brand locked to</span>
-              <strong>{data.felicityBrand?.brand_name || "Felicity Solar"}</strong>
+              <span>Model scope</span>
+              <strong>{DISPLAY_MODEL_SCOPE}</strong>
             </div>
 
             <div className="form-grid">
@@ -913,7 +916,7 @@ export default function SetupMasterData() {
                 className="btn btn-primary app-btn-primary"
                 disabled={saving}
               >
-                {editing.modelId ? "Save Model" : "Add Felicity Model"}
+                {editing.modelId ? "Save Model" : "Add Device Model"}
               </button>
             </div>
           </form>
@@ -921,7 +924,7 @@ export default function SetupMasterData() {
           <section className="form-card">
             <div className="form-card-header">
               <div>
-                <h3>Felicity Device Models</h3>
+                <h3>Device Models</h3>
                 <p>
                   Deactivate old models instead of deleting them so historical
                   repair records stay valid.
@@ -965,7 +968,7 @@ export default function SetupMasterData() {
                     <tr key={model.model_id}>
                       <td>
                         <strong>{model.model_name}</strong>
-                        <div className="muted-small">{model.brand_name}</div>
+                        <div className="muted-small">Approved model</div>
                       </td>
                       <td>{model.product_type_name}</td>
                       <td>{model.capacity_rating || "—"}</td>
@@ -1007,7 +1010,7 @@ export default function SetupMasterData() {
                   {filteredModels.length === 0 && (
                     <tr>
                       <td colSpan="5" className="text-muted">
-                        No Felicity models match your filters.
+                        No device models match your filters.
                       </td>
                     </tr>
                   )}
@@ -1376,10 +1379,10 @@ export default function SetupMasterData() {
           </section>
 
           <div className="setup-note">
-            <strong>Brand note:</strong> Brand management is hidden because this
-            app is now configured for <strong>Felicity Solar models only</strong>.
-            Product types and warranty statuses are still maintained because
-            they are used throughout intake and case records.
+            <strong>Model note:</strong> Brand management is hidden because this
+            app is configured around a controlled model scope. Product types and
+            warranty statuses are still maintained because they are used
+            throughout intake and case records.
           </div>
         </section>
       )}

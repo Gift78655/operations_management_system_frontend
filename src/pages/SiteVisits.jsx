@@ -13,6 +13,10 @@ import {
   updateSiteVisit
 } from "../services/siteVisitService";
 
+const DISPLAY_COMPANY_NAME = "Lumina Solar Works";
+const DISPLAY_COMPANY_AFTER_SALES = "Lumina Solar Works After-Sales";
+const DISPLAY_COMPANY_INITIALS = "LS";
+
 const initialVisitForm = {
   case_id: "",
   customer_id: "",
@@ -63,7 +67,7 @@ const initialEquipmentForm = {
   device_id: "",
   serial_number: "",
   product_type_name: "",
-  brand_name: "Felicity Solar",
+  brand_name: DISPLAY_COMPANY_NAME,
   model_name: "",
   firmware_version_before: "",
   firmware_version_after: "",
@@ -578,7 +582,7 @@ export default function SiteVisits() {
       device_id: device.device_id,
       serial_number: device.serial_number || prev.serial_number,
       product_type_name: device.product_type_name || prev.product_type_name,
-      brand_name: device.brand_name || "Felicity Solar",
+      brand_name: device.brand_name || DISPLAY_COMPANY_NAME,
       model_name: device.model_name || prev.model_name
     }));
   }
@@ -931,7 +935,6 @@ export default function SiteVisits() {
   function buildReportHtml() {
     if (!selectedVisit) return "";
 
-    const logoUrl = `${window.location.origin}/felicity_solar.png`;
     const visibleAttachments = selectedAttachments.filter((item) =>
       isTruthy(item.include_in_report)
     );
@@ -1035,11 +1038,19 @@ export default function SiteVisits() {
               gap: 14px;
               align-items: flex-start;
             }
-            .brand img {
-              width: 155px;
-              max-height: 58px;
-              object-fit: contain;
-              object-position: left center;
+            .brand-mark {
+              width: 58px;
+              height: 58px;
+              flex: 0 0 58px;
+              display: grid;
+              place-items: center;
+              border: 1px solid #b9e2ca;
+              border-radius: 16px;
+              background: #e8f6ef;
+              color: #0b6334;
+              font-size: 21px;
+              font-weight: 900;
+              letter-spacing: -0.04em;
             }
             .brand h1 {
               margin: 0;
@@ -1192,9 +1203,11 @@ export default function SiteVisits() {
           <main class="report">
             <header class="header">
               <div class="brand">
-                <img src="${logoUrl}" alt="Felicity Solar" />
+                <div class="brand-mark" aria-label="${DISPLAY_COMPANY_NAME}">
+                  ${DISPLAY_COMPANY_INITIALS}
+                </div>
                 <div>
-                  <h1>Felicity Solar Site Visit Report</h1>
+                  <h1>${DISPLAY_COMPANY_NAME} Site Visit Report</h1>
                   <p>After-Sales Field Service</p>
                   <p>Date: ${formatDate(selectedVisit.visit_date)}</p>
                 </div>
@@ -1263,7 +1276,7 @@ export default function SiteVisits() {
 
             <section class="signatures avoid-break">
               <div class="signature">Customer / Site Representative</div>
-              <div class="signature">Felicity Solar Technician</div>
+              <div class="signature">${DISPLAY_COMPANY_NAME} Technician</div>
             </section>
 
             <footer class="footer">

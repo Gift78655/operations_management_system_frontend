@@ -7,6 +7,9 @@ import {
   searchNotificationCases
 } from "../services/notificationService";
 
+const DISPLAY_COMPANY_NAME = "Lumina Solar Works";
+const DISPLAY_COMPANY_AFTER_SALES = "Lumina Solar Works After-Sales";
+
 const initialForm = {
   case_id: "",
   notification_type_id: "",
@@ -116,39 +119,39 @@ function buildTemplate(templateKey, notificationCase) {
   const status = notificationCase?.current_status || "in progress";
 
   if (templateKey === "received") {
-    return `Hi ${customerName}, your Felicity Solar ${productType}${model} has been received. Case reference: ${caseNumber}. Serial number: ${serial}. We will update you once the device has been assessed.`;
+    return `Hi ${customerName}, your ${DISPLAY_COMPANY_NAME} ${productType}${model} has been received. Case reference: ${caseNumber}. Serial number: ${serial}. We will update you once the device has been assessed.`;
   }
 
   if (templateKey === "diagnosis") {
-    return `Hi ${customerName}, update on case ${caseNumber}: your Felicity Solar ${productType}${model} is currently being assessed by our technical team. We will notify you once diagnosis is complete.`;
+    return `Hi ${customerName}, update on case ${caseNumber}: your ${DISPLAY_COMPANY_NAME} ${productType}${model} is currently being assessed by our technical team. We will notify you once diagnosis is complete.`;
   }
 
   if (templateKey === "repair_update") {
-    return `Hi ${customerName}, update on case ${caseNumber}: your Felicity Solar ${productType}${model} is currently marked as "${status}". Serial number: ${serial}. We will keep you updated on the next step.`;
+    return `Hi ${customerName}, update on case ${caseNumber}: your ${DISPLAY_COMPANY_NAME} ${productType}${model} is currently marked as "${status}". Serial number: ${serial}. We will keep you updated on the next step.`;
   }
 
   if (templateKey === "awaiting_parts") {
-    return `Hi ${customerName}, update on case ${caseNumber}: your Felicity Solar ${productType}${model} is waiting for required parts or technical confirmation. We will update you once repair can continue.`;
+    return `Hi ${customerName}, update on case ${caseNumber}: your ${DISPLAY_COMPANY_NAME} ${productType}${model} is waiting for required parts or technical confirmation. We will update you once repair can continue.`;
   }
 
   if (templateKey === "qc") {
-    return `Hi ${customerName}, update on case ${caseNumber}: your Felicity Solar ${productType}${model} is undergoing testing and quality checks. We will notify you once it is approved for collection or release.`;
+    return `Hi ${customerName}, update on case ${caseNumber}: your ${DISPLAY_COMPANY_NAME} ${productType}${model} is undergoing testing and quality checks. We will notify you once it is approved for collection or release.`;
   }
 
   if (templateKey === "ready") {
-    return `Hi ${customerName}, your Felicity Solar ${productType}${model} with serial number ${serial} is ready for collection. Case reference: ${caseNumber}. Please bring proof of identity or collection authorization when collecting.`;
+    return `Hi ${customerName}, your ${DISPLAY_COMPANY_NAME} ${productType}${model} with serial number ${serial} is ready for collection. Case reference: ${caseNumber}. Please bring proof of identity or collection authorization when collecting.`;
   }
 
   if (templateKey === "collection_reminder") {
-    return `Hi ${customerName}, this is a reminder that your Felicity Solar ${productType}${model} is ready for collection. Case reference: ${caseNumber}. Please arrange collection as soon as possible.`;
+    return `Hi ${customerName}, this is a reminder that your ${DISPLAY_COMPANY_NAME} ${productType}${model} is ready for collection. Case reference: ${caseNumber}. Please arrange collection as soon as possible.`;
   }
 
   if (templateKey === "quotation") {
-    return `Hi ${customerName}, quotation approval is required before we continue with the repair for case ${caseNumber}. Please contact Felicity Solar after-sales for the next step.`;
+    return `Hi ${customerName}, quotation approval is required before we continue with the repair for case ${caseNumber}. Please contact ${DISPLAY_COMPANY_AFTER_SALES} for the next step.`;
   }
 
   if (templateKey === "delay") {
-    return `Hi ${customerName}, update on case ${caseNumber}: your Felicity Solar ${productType}${model} is still being processed. We will update you again once the next step is completed.`;
+    return `Hi ${customerName}, update on case ${caseNumber}: your ${DISPLAY_COMPANY_NAME} ${productType}${model} is still being processed. We will update you again once the next step is completed.`;
   }
 
   if (templateKey === "warranty") {
@@ -156,10 +159,10 @@ function buildTemplate(templateKey, notificationCase) {
   }
 
   if (templateKey === "technical_advice") {
-    return `Hi ${customerName}, technical advice has been prepared for your Felicity Solar ${productType}${model} with serial number ${serial}. Case reference: ${caseNumber}. Please review the advice carefully to help prevent the same issue from happening again.`;
+    return `Hi ${customerName}, technical advice has been prepared for your ${DISPLAY_COMPANY_NAME} ${productType}${model} with serial number ${serial}. Case reference: ${caseNumber}. Please review the advice carefully to help prevent the same issue from happening again.`;
   }
 
-  return `Hi ${customerName}, update on case ${caseNumber}: your Felicity Solar ${productType}${model} is currently marked as "${status}".`;
+  return `Hi ${customerName}, update on case ${caseNumber}: your ${DISPLAY_COMPANY_NAME} ${productType}${model} is currently marked as "${status}".`;
 }
 
 function getSmartTemplateOptions(notificationCase) {
@@ -446,7 +449,7 @@ export default function Notifications() {
         ...prev,
         case_id: data.case.case_id,
         sent_at: nowForDatetimeLocal(),
-        email_subject: `Felicity Solar update for ${data.case.case_number}`,
+        email_subject: `${DISPLAY_COMPANY_NAME} update for ${data.case.case_number}`,
         message: "",
         customer_response: "",
         status_remarks: "",
@@ -487,21 +490,6 @@ export default function Notifications() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [queryCaseId]);
-
-  const selectedNotificationMethod = useMemo(() => {
-    return lookups.notificationMethods.find(
-      (method) =>
-        Number(method.notification_method_id) ===
-        Number(form.notification_method_id)
-    );
-  }, [lookups.notificationMethods, form.notification_method_id]);
-
-  const selectedNotificationType = useMemo(() => {
-    return lookups.notificationTypes.find(
-      (type) =>
-        Number(type.notification_type_id) === Number(form.notification_type_id)
-    );
-  }, [lookups.notificationTypes, form.notification_type_id]);
 
   const suggestedCustomerNotifiedStatus = useMemo(() => {
     return (
@@ -636,7 +624,7 @@ export default function Notifications() {
         next.email_subject =
           prev.email_subject ||
           (notificationCase
-            ? `Felicity Solar update for ${notificationCase.case_number}`
+            ? `${DISPLAY_COMPANY_NAME} update for ${notificationCase.case_number}`
             : "");
       }
 
@@ -675,17 +663,17 @@ export default function Notifications() {
         notification_status_id: sentStatusId || prev.notification_status_id,
         email_subject: `Technical advice for ${notificationCase.case_number}`,
         technical_advice: {
-          title: "Technical Advice for Your Felicity Solar Device",
+          title: `Technical Advice for Your ${DISPLAY_COMPANY_NAME} Device`,
           diagnosis_summary:
             notificationCase.latest_fault_found ||
             notificationCase.fault_description ||
-            "Your device was assessed by the Felicity Solar after-sales team.",
+            `Your device was assessed by the ${DISPLAY_COMPANY_AFTER_SALES} team.`,
           advice_points:
             "Please ensure the system is not overloaded, all settings are correct, battery/inverter communication is stable, and installation conditions follow the recommended guidelines.",
           precautions:
             "Do not bypass protection devices. Do not operate the system with loose cables, incorrect battery settings, poor ventilation, water exposure, or unsupported loads.",
           next_steps:
-            "If the same issue happens again, contact Felicity Solar after-sales and quote your case reference number."
+            `If the same issue happens again, contact ${DISPLAY_COMPANY_AFTER_SALES} and quote your case reference number.`
         }
       }));
     }
@@ -722,7 +710,7 @@ export default function Notifications() {
       sent_by_user_id: prev.sent_by_user_id,
       sent_at: nowForDatetimeLocal(),
       email_subject: notificationCase
-        ? `Felicity Solar update for ${notificationCase.case_number}`
+        ? `${DISPLAY_COMPANY_NAME} update for ${notificationCase.case_number}`
         : ""
     }));
     setLastDelivery(null);
@@ -815,7 +803,7 @@ export default function Notifications() {
         sent_by_user_id: prev.sent_by_user_id,
         sent_at: nowForDatetimeLocal(),
         email_subject: notificationCase
-          ? `Felicity Solar update for ${notificationCase.case_number}`
+          ? `${DISPLAY_COMPANY_NAME} update for ${notificationCase.case_number}`
           : ""
       }));
 
@@ -1177,7 +1165,7 @@ export default function Notifications() {
                     onChange={(event) =>
                       updateForm("email_subject", event.target.value)
                     }
-                    placeholder="Felicity Solar update for FS-..."
+                    placeholder={`${DISPLAY_COMPANY_NAME} update for case reference`}
                     required
                   />
                 </div>

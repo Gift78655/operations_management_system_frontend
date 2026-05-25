@@ -733,7 +733,7 @@ export default function DispatchCollection() {
     if (!dispatchCase) return;
 
     const text = [
-      "Felicity Solar After-Sales",
+      "Lumina Solar Works After-Sales",
       `Release confirmation: ${dispatchCase.case_number}`,
       `Customer: ${dispatchCase.customer_name}`,
       `Serial number: ${dispatchCase.serial_number}`,
@@ -789,8 +789,6 @@ export default function DispatchCollection() {
       isCourierReleaseName(activeDispatch.release_type_name) ||
       includeSpecialInstructions;
 
-    const logoUrl = `${window.location.origin}/felicity_solar.png`;
-
     const courierNote = specialInstructions
       ? `
         <div class="courier-note">
@@ -824,7 +822,7 @@ export default function DispatchCollection() {
       <html>
         <head>
           <meta charset="utf-8" />
-          <title>Felicity Solar Release Confirmation - ${dispatchCase.case_number}</title>
+          <title>Lumina Solar Works Release Confirmation - ${dispatchCase.case_number}</title>
           <style>
             * { box-sizing: border-box; }
             body {
@@ -855,11 +853,19 @@ export default function DispatchCollection() {
               gap: 14px;
               align-items: flex-start;
             }
-            .brand img {
-              width: 155px;
-              max-height: 56px;
-              object-fit: contain;
-              object-position: left center;
+            .brand-mark {
+              width: 56px;
+              height: 56px;
+              flex: 0 0 56px;
+              display: grid;
+              place-items: center;
+              border: 1px solid #b9e2ca;
+              border-radius: 16px;
+              background: #e8f6ef;
+              color: #0b6334;
+              font-size: 20px;
+              font-weight: 900;
+              letter-spacing: -0.04em;
             }
             .brand-copy h1 {
               margin: 0;
@@ -993,9 +999,9 @@ export default function DispatchCollection() {
           <section class="slip">
             <div class="header">
               <div class="brand">
-                <img src="${logoUrl}" alt="Felicity Solar" />
+                <div class="brand-mark" aria-label="Lumina Solar Works">LS</div>
                 <div class="brand-copy">
-                  <h1>Felicity Solar After-Sales</h1>
+                  <h1>Lumina Solar Works After-Sales</h1>
                   <p>Release / Collection Confirmation</p>
                   <p>Date: ${formatDateTime(activeDispatch.collection_date)}</p>
                 </div>
@@ -1076,7 +1082,7 @@ export default function DispatchCollection() {
 
             <div class="signatures">
               <div class="signature-line">Customer / Courier Representative</div>
-              <div class="signature-line">Felicity Solar Dispatch Staff</div>
+              <div class="signature-line">Lumina Solar Works Dispatch Staff</div>
             </div>
 
             <div class="footer">
@@ -2178,4 +2184,3 @@ export default function DispatchCollection() {
     </div>
   );
 }
-
